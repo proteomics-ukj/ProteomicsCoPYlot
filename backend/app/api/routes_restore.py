@@ -4,10 +4,11 @@ import logging
 
 from datetime import datetime
 
-from fastapi import APIRouter, File, Form, HTTPException, Request, UploadFile
+from fastapi import APIRouter, File, Form, HTTPException, Request
 from fastapi.responses import JSONResponse, Response
 from starlette.concurrency import run_in_threadpool
 
+from app.api.upload_validation import MultipartUpload
 from app.schemas.restore import RestoreExportRequest, RestoreImportResponse, RestoreMissingFile
 from app.services.restore_state import (
     RESTORE_COMPATIBILITY_NOTICE,
@@ -76,9 +77,9 @@ def export_restore_state(payload: RestoreExportRequest) -> Response:
 @router.post("/import", response_model=RestoreImportResponse)
 async def import_restore_state(
     request: Request,
-    stateFile: UploadFile = File(...),
+    stateFile: MultipartUpload = File(...),
     replacementsManifest: str | None = Form(default=None),
-    replacements: list[UploadFile] = File(default=[]),
+    replacements: list[MultipartUpload] = File(default=[]),
 ) -> RestoreImportResponse:
     allow_local_paths = local_path_access_allowed(request)
     try:

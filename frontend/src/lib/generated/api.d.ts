@@ -3643,7 +3643,10 @@ export interface components {
             replacements?: string[];
             /** Replacementsmanifest */
             replacementsManifest?: string | null;
-            /** Statefile */
+            /**
+             * Statefile
+             * Format: binary
+             */
             stateFile: string;
         };
         /** Body_phospho_ksea_uploaded_volcano_route_api_plots_phospho_ksea_volcano_html_post */
@@ -3678,9 +3681,15 @@ export interface components {
              * @default
              */
             condition2Control?: string;
-            /** Filest */
+            /**
+             * Filest
+             * Format: binary
+             */
             fileSt: string;
-            /** Filetnc */
+            /**
+             * Filetnc
+             * Format: binary
+             */
             fileTnc: string;
             /**
              * Header
@@ -3695,7 +3704,10 @@ export interface components {
         };
         /** Body_upload_annotation_metadata_api_annotations_metadata_upload_post */
         Body_upload_annotation_metadata_api_annotations_metadata_upload_post: {
-            /** File */
+            /**
+             * File
+             * Format: binary
+             */
             file: string;
             /**
              * Kind
@@ -3705,7 +3717,10 @@ export interface components {
         };
         /** Body_upload_dataset_api_datasets_upload_post */
         Body_upload_dataset_api_datasets_upload_post: {
-            /** File */
+            /**
+             * File
+             * Format: binary
+             */
             file: string;
             /**
              * Kind
@@ -3717,14 +3732,20 @@ export interface components {
         };
         /** Body_upload_peptide_file_api_datasets_peptide_file_post */
         Body_upload_peptide_file_api_datasets_peptide_file_post: {
-            /** File */
+            /**
+             * File
+             * Format: binary
+             */
             file: string;
             /** Packagename */
             packageName?: string | null;
         };
         /** Body_upload_phosprot_annotation_api_annotations_phosprot_upload_post */
         Body_upload_phosprot_annotation_api_annotations_phosprot_upload_post: {
-            /** File */
+            /**
+             * File
+             * Format: binary
+             */
             file: string;
             /**
              * Islog2Transformed
@@ -4708,7 +4729,10 @@ export interface components {
              * @default 0
              */
             cutoff?: number;
-            /** File */
+            /**
+             * File
+             * Format: binary
+             */
             file: string;
         };
         /** PeptideCoverageResponse */

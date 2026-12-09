@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Literal
 from uuid import uuid4
 
-from fastapi import APIRouter, File, Form, HTTPException
+from fastapi import APIRouter, File, Form, HTTPException, UploadFile
 import pandas as pd
 
 from app.schemas.annotation import AnnotationFilterConfig, AnnotationKind
@@ -63,7 +63,7 @@ from app.services.metadata_upload_store import (
     set_active_profile as set_active_metadata_profile,
 )
 from app.services.peptide_metadata_store import clear_peptide_metadata
-from app.api.upload_validation import MultipartUpload, require_upload
+from app.api.upload_validation import require_upload
 from app.services.viewer_bootstrap import viewer_mode_enabled
 from app.services.json_records import json_records
 
@@ -299,7 +299,7 @@ def _ensure_selected_profile_annotations(
 @router.post("/upload", response_model=DatasetPreviewResponse)
 @temporary_file_scope()
 def upload_dataset(
-    file: MultipartUpload = File(...),
+    file: UploadFile = File(...),
     # AnnotationKind is exactly this set; spelling it out again lets the two drift.
     kind: AnnotationKind = Form(...),
     package_name: str | None = Form(default=None, alias="packageName"),
@@ -389,7 +389,7 @@ def set_peptide_path(payload: PeptidePathRequest) -> PeptidePathResponse:
 @router.post("/peptide-file", response_model=PeptidePathResponse)
 @temporary_file_scope()
 def upload_peptide_file(
-    file: MultipartUpload = File(...),
+    file: UploadFile = File(...),
     package_name: str | None = Form(default=None, alias="packageName"),
 ) -> PeptidePathResponse:
     filename = require_upload(file, label="Peptide dataset")

@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Literal
 
 import pandas as pd
-from fastapi import APIRouter, File, Form, HTTPException
+from fastapi import APIRouter, File, Form, HTTPException, UploadFile
 from fastapi.responses import Response
 
 from app.api.error_handling import api_errors
@@ -53,7 +53,7 @@ from app.services.metadata_upload_store import (
 )
 from app.services.metadata_profile_io import export_metadata_profiles, read_metadata_profiles
 from app.services.phosprot_tools import aggregate_from_phospho, upload_phosprot
-from app.api.upload_validation import MultipartUpload, require_upload
+from app.api.upload_validation import require_upload
 from app.api.download_headers import attachment_disposition
 from app.services.json_records import json_records
 
@@ -136,7 +136,7 @@ def _invalidate_auto_generated_profile_annotations(kind: MetadataAnnotationKind)
 
 @router.post("/metadata/upload", response_model=MetadataUploadResponse)
 def upload_annotation_metadata(
-    file: MultipartUpload = File(...),
+    file: UploadFile = File(...),
     kind: MetadataAnnotationKind = Form(...),
 ) -> MetadataUploadResponse:
     filename = require_upload(file, label="Metadata file")
@@ -457,7 +457,7 @@ def aggregate_phosprot_annotation(
 
 @router.post("/phosprot/upload", response_model=AnnotationResultResponse)
 def upload_phosprot_annotation(
-    file: MultipartUpload = File(...),
+    file: UploadFile = File(...),
     # "true" / "false"; absent or empty means: detect the scale from the values.
     is_log2_transformed: str = Form(default="", alias="isLog2Transformed"),
 ) -> AnnotationResultResponse:

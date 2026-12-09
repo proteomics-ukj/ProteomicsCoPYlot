@@ -2859,6 +2859,7 @@
             "default": [],
             "items": {
               "contentMediaType": "application/octet-stream",
+              "format": "binary",
               "type": "string"
             },
             "title": "Replacements",
@@ -2877,6 +2878,7 @@
           },
           "stateFile": {
             "contentMediaType": "application/octet-stream",
+            "format": "binary",
             "title": "Statefile",
             "type": "string"
           }
@@ -2921,11 +2923,13 @@
           },
           "fileSt": {
             "contentMediaType": "application/octet-stream",
+            "format": "binary",
             "title": "Filest",
             "type": "string"
           },
           "fileTnc": {
             "contentMediaType": "application/octet-stream",
+            "format": "binary",
             "title": "Filetnc",
             "type": "string"
           },
@@ -2951,6 +2955,7 @@
         "properties": {
           "file": {
             "contentMediaType": "application/octet-stream",
+            "format": "binary",
             "title": "File",
             "type": "string"
           },
@@ -2974,6 +2979,7 @@
         "properties": {
           "file": {
             "contentMediaType": "application/octet-stream",
+            "format": "binary",
             "title": "File",
             "type": "string"
           },
@@ -3009,6 +3015,7 @@
         "properties": {
           "file": {
             "contentMediaType": "application/octet-stream",
+            "format": "binary",
             "title": "File",
             "type": "string"
           },
@@ -3034,6 +3041,7 @@
         "properties": {
           "file": {
             "contentMediaType": "application/octet-stream",
+            "format": "binary",
             "title": "File",
             "type": "string"
           },
@@ -5380,6 +5388,7 @@
           },
           "file": {
             "contentMediaType": "application/octet-stream",
+            "format": "binary",
             "title": "File",
             "type": "string"
           }

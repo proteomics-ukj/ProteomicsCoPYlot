@@ -9,14 +9,14 @@ from uuid import uuid4
 
 from typing import Annotated
 
-from fastapi import APIRouter, Form, HTTPException
+from fastapi import APIRouter, Form, HTTPException, UploadFile
 from pydantic import BaseModel, ConfigDict, Field
 from fastapi.responses import FileResponse
 from starlette.background import BackgroundTask
 
 from app.schemas.external import PeptideCollapseRequest
 from app.services.external_tools import run_peptide_collapse
-from app.api.upload_validation import MultipartUpload, require_upload
+from app.api.upload_validation import require_upload
 
 LOGGER = logging.getLogger(__name__)
 
@@ -27,7 +27,7 @@ router = APIRouter(prefix="/api/external", tags=["external"])
 class PeptideCollapseUpload(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    file: MultipartUpload
+    file: UploadFile
     cutoff: float = Field(default=0.0, ge=0.0, le=1.0)
 
 

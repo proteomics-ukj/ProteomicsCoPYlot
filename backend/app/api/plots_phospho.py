@@ -8,10 +8,9 @@ One of the routers `routes_plots` combines; see that module for what is shared.
 
 from typing import Any
 
-from fastapi import APIRouter, File, Form, HTTPException
+from fastapi import APIRouter, File, Form, HTTPException, UploadFile
 from fastapi.responses import HTMLResponse, Response
 
-from app.api.upload_validation import MultipartUpload
 from app.services.plot_export import note_notebook_unavailable
 from app.schemas.annotation import DataSource
 from app.schemas.qc import PhosphoCoverageMode
@@ -192,8 +191,8 @@ def phospho_ksea_table_route(
 
 @router.post("/phospho/ksea-volcano.html", response_class=HTMLResponse)
 def phospho_ksea_uploaded_volcano_route(
-    fileSt: MultipartUpload = File(...),
-    fileTnc: MultipartUpload = File(...),
+    fileSt: UploadFile = File(...),
+    fileTnc: UploadFile = File(...),
     pValueThreshold: float = Form(0.1),
     header: bool = Form(True),
     condition1: str = Form(""),

@@ -25,6 +25,18 @@ LIMIT_NAMES = (
 )
 
 
+def _document_upload_format(value: object) -> None:
+    """Backfill the Swagger UI file-picker hint emitted by newer FastAPI versions."""
+    if isinstance(value, dict):
+        if value.get("type") == "string" and value.get("contentMediaType") == "application/octet-stream":
+            value.setdefault("format", "binary")
+        for child in value.values():
+            _document_upload_format(child)
+    elif isinstance(value, list):
+        for child in value:
+            _document_upload_format(child)
+
+
 def schema() -> dict:
     sys.path[:0] = [str(ROOT), str(ROOT / "backend")]
     from app.main import app
@@ -35,6 +47,7 @@ def schema() -> dict:
     # is added here for the frontend's types and the panel's tests.
     settings = AdvancedPlotSettings.model_json_schema(ref_template="#/components/schemas/{model}")
     schemas = document.setdefault("components", {}).setdefault("schemas", {})
+    _document_upload_format(schemas)
     schemas.update(settings.pop("$defs", {}))
     schemas["AdvancedPlotSettings"] = settings
     return document

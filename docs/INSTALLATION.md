@@ -7,7 +7,7 @@ Run commands from the repository root unless a section says otherwise.
 ## Prerequisites
 
 - Python 3.11 or newer (an exported notebook requires the Python minor version it was exported with, or newer)
-- Node.js 24 LTS and npm
+- Node.js 24 LTS (24.15.0 or later in the 24.x line) and npm
 - Optional: [Ollama](https://ollama.com) for AI mode
 - Optional: R with `Rscript` for the R notebook-compatible helpers
 
